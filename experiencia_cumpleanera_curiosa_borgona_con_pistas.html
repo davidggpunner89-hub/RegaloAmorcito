@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#5b1829">
+<title>Para una cumpleañera muy curiosa e impaciente</title>
+<style>
+:root{
+  --wine:#5b1829;--wine2:#7b263b;--red:#a83c4d;--rose:#e8b9b5;
+  --cream:#fff8f2;--paper:#f8eee8;--ink:#3d2028;--muted:#8f7478;
+  --line:#e9d4d1;--green:#55765e;--soft:#f7e8e5
+}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:linear-gradient(145deg,#f5e7e1,#fbf5ef 55%,#f1dfdc);color:var(--ink);font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background-image:radial-gradient(#9b5963 .55px,transparent .55px);background-size:8px 8px}
+main{position:relative;max-width:760px;margin:auto;padding:34px 18px 55px}
+.heart-top{text-align:center;color:var(--red);font-size:19px;letter-spacing:13px;margin:4px 0 20px}
+.frame{border:1px solid #d7b5b4;background:rgba(255,250,246,.92);border-radius:27px;padding:clamp(22px,5vw,43px);box-shadow:0 22px 70px #5b18291c;position:relative;overflow:hidden}
+.frame:before,.frame:after{content:"♡";position:absolute;color:#efd9d5;font-family:Georgia,serif;font-size:70px;line-height:1}
+.frame:before{top:12px;left:16px;transform:rotate(-17deg)}
+.frame:after{bottom:3px;right:18px;transform:rotate(13deg)}
+.content{position:relative;z-index:1}
+.eyebrow{text-align:center;text-transform:uppercase;letter-spacing:.2em;font-size:10px;color:var(--red);font-weight:800}
+h1{text-align:center;font:400 clamp(37px,7.5vw,61px)/1.03 Georgia,"Times New Roman",serif;letter-spacing:-.04em;color:var(--wine);margin:14px 0 18px}
+.intro{text-align:center;max-width:550px;margin:0 auto 29px;color:#765e61;font:19px/1.65 Georgia,"Times New Roman",serif}
+.intro strong{color:var(--wine);font-weight:400}
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent);margin:25px 0}
+.label{text-transform:uppercase;letter-spacing:.17em;font-size:10px;font-weight:800;color:var(--muted)}
+.quote{font:clamp(18px,3.4vw,23px)/1.55 Georgia,"Times New Roman",serif;color:#53343b;margin:12px 0 0}
+.quote em{font-style:normal;color:var(--red)}
+.clue-letter{border-radius:4px;padding:0 2px;transition:background .25s,color .25s}
+.clue-letter.found{background:#f2d8d5;color:var(--wine);font-weight:700;text-decoration:underline;text-decoration-color:#c77b7b;text-underline-offset:4px}
+.progress{margin:25px 0 7px}
+.progress-head{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:11px;margin-bottom:9px}
+.track{height:5px;border-radius:9px;background:#f0dfdc;overflow:hidden}
+.track span{display:block;height:100%;width:0;background:var(--red);transition:width .3s}
+.code{display:grid;grid-template-columns:repeat(8,1fr);gap:7px;margin:17px 0 4px}
+.cell{height:53px;border:1px solid #e8d4d1;border-radius:11px;background:#fffaf7;display:flex;align-items:center;justify-content:center;color:var(--red);font:25px Georgia,serif}
+.cell.found{background:#f7e4e1;border-color:#d9aaa7;color:var(--wine)}
+.dayrow{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:26px 0 10px}
+.day{font:25px Georgia,serif;color:var(--wine)}
+.status{background:#f6e9e5;border-radius:99px;padding:8px 11px;font-size:11px;color:#85535c;white-space:nowrap}
+.instruction{font-size:14px;line-height:1.65;color:#765e61;margin:0 0 16px}
+.guessrow{display:flex;gap:9px}
+input{flex:1;min-width:0;border:1px solid #dfc9c7;border-radius:12px;padding:15px 16px;background:#fffdfb;color:var(--ink);font:500 16px ui-sans-serif,system-ui;outline:none}
+input:focus{border-color:var(--red);box-shadow:0 0 0 3px #a83c4d18}
+button{border:0;border-radius:12px;padding:0 19px;background:var(--wine);color:#fff8f2;font:700 13px ui-sans-serif,system-ui;cursor:pointer;transition:.15s}
+button:hover{background:var(--wine2);transform:translateY(-1px)}
+button:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.feedback{min-height:25px;margin:13px 0 0;color:var(--muted);font-size:13px;line-height:1.55}
+.feedback.good{color:var(--green);font-weight:700}.feedback.bad{color:#a34450}
+.history{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}
+.tag{font-size:11px;border:1px solid #ead8d5;border-radius:99px;padding:6px 10px;background:#fffaf7;color:#8b7477}
+.tag.good{color:var(--green);border-color:#c9d9cb;background:#f5faf4}
+.jokers{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:19px;padding:12px 14px;border-radius:13px;background:#f8eeeb;border:1px solid #efddda}
+.joker-copy{font-size:12px;color:#805e63;line-height:1.4}
+.hearts{font-size:17px;letter-spacing:5px;color:var(--red);white-space:nowrap}
+.days{display:grid;grid-template-columns:repeat(11,1fr);gap:5px;margin-top:19px}
+.daydot{border:1px solid #ead8d5;border-radius:8px;padding:8px 0;text-align:center;color:#a58f91;font-size:10px;background:#fffaf7}
+.daydot.active{border-color:var(--red);color:var(--wine);background:#f7e3e0;font-weight:800}
+.daydot.past{background:#f2e8e4;color:#8d7477}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);margin-top:21px;padding-top:14px;color:#a18b8c;font-size:10px;line-height:1.5}
+.reset{background:transparent;color:#987f83;padding:5px;text-decoration:underline;text-underline-offset:3px;font-size:10px}
+.reset:hover{background:transparent;color:var(--wine);transform:none}
+.win{display:none;text-align:center;padding:30px 8px 8px}
+.win.show{display:block}
+.win h2{font:400 clamp(38px,8vw,59px) Georgia,serif;color:var(--wine);margin:12px 0}
+.answer{font:clamp(38px,9vw,64px) Georgia,serif;color:var(--red);letter-spacing:.035em;margin:22px 0}
+.win p{max-width:440px;margin:auto;color:#765e61;font:18px/1.65 Georgia,serif}
+footer{text-align:center;color:#a58d8f;font-size:10px;letter-spacing:.13em;margin-top:18px}
+@media(max-width:480px){main{padding:20px 12px 38px}.frame{border-radius:21px;padding:22px 17px}.code{gap:4px}.cell{height:47px;font-size:22px}.guessrow{flex-direction:column}button#submit{height:47px}.days{gap:3px}.daydot{font-size:9px;padding:7px 0}.intro{font-size:17px}}
+</style>
+</head>
+<body>
+<main>
+  <div class="heart-top">♡ ♥ ♡</div>
+  <section class="frame">
+    <div class="content" id="game">
+            <h1>Para una cumpleañera<br>muy curiosa e impaciente</h1>
+      <p class="intro">Hay una frase, <strong>una oportunidad cada día y dos comodines</strong> para acercarte a la respuesta. Puedes dejar que tu curiosidad te haga ganar antes… o esperar al día de tu cumpleaños para descubrirlo todo. ♡</p>
+
+      <div class="divider"></div>
+      <div class="label">La frase que tienes que investigar</div>
+      <p class="quote">«<span class="clue-letter" data-letter="I">I</span>mportante que cuando abra su regalo de cumpleaños <span class="clue-letter" data-letter="P">p</span>ueda <span class="clue-letter" data-letter="H">h</span>acerlo <span class="clue-letter" data-letter="O">o</span>tra vez sin pe<span class="clue-letter" data-letter="N">n</span>a y sin <span class="clue-letter" data-letter="E">e</span>xcusas, ni decirme <em><span class="clue-letter" data-letter="1">1</span><span class="clue-letter" data-letter="6">6</span> mil veces</em> que no».</p>
+
+      <div class="progress">
+        <div class="progress-head"><span>Las letras que has descubierto</span><span id="count">0 / 8</span></div>
+        <div class="track"><span id="bar"></span></div>
+        <div class="code" id="code"></div>
+      </div>
+
+      <div class="dayrow"><div class="day" id="dayTitle">Día 1</div><div class="status" id="status">3 intentos disponibles</div></div>
+      <p class="instruction" id="instruction">Escribe lo que se te ocurra: una letra, un número, una palabra, un objeto o hasta tu teoría completa. ¡Aquí vale arriesgarse! Si aciertas, descubrirás una parte del código. Si fallas, mañana tendrás otra oportunidad. Y recuerda: tienes dos comodines para usar cuando quieras.</p>
+      <div class="guessrow">
+        <input id="guess" type="text" maxlength="40" placeholder="Escribe tu apuesta..." autocomplete="off">
+        <button id="submit">Probar suerte</button>
+      </div>
+      <div class="feedback" id="feedback" aria-live="polite">También puedes intentar adivinarlo todo de una vez. 👀</div>
+      <div class="history" id="history"></div>
+      <div class="jokers">
+        <div class="joker-copy"><strong>Dos comodines extra</strong><br>Dos oportunidades más, para cuando la curiosidad gane.</div>
+        <div class="hearts" id="jokerHearts">♥ ♥</div>
+      </div>
+      <div class="days" id="days"></div>
+      <div class="foot"><span>Tu avance se guarda en este dispositivo.</span><button class="reset" id="reset">Reiniciar juego</button></div>
+    </div>
+
+    <div class="content win" id="win">
+      <div class="eyebrow">¡Tu curiosidad ganó!</div>
+      <h2>Lo descubriste.</h2>
+      <div class="answer">IPHONE 16</div>
+      <p>Ahora sí puedes hacerlo sin pena y sin excusas, porque es para ti. ❤️<br><br>¡Feliz cumpleaños!</p>
+      <div class="heart-top" style="margin:25px 0 0">♡ ♥ ♡</div>
+    </div>
+  </section>
+  </main>
+<script>
+(()=>{
+ const SECRET="IPHONE16", START="2026-12-05", KEY="gaby_curiosa_iphone16_v3";
+ const $=id=>document.getElementById(id);
+ const parseDate=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+ const dayIndex=()=>{const now=new Date();now.setHours(0,0,0,0);return Math.max(1,Math.min(11,Math.floor((now-parseDate(START))/86400000)+1))};
+ const prettyDate=n=>{const d=parseDate(START);d.setDate(d.getDate()+n-1);return d.toLocaleDateString("es-GT",{day:"numeric",month:"long"})};
+ let state;try{state=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+ if(!state)state={guesses:[],found:[],won:false};
+ const save=()=>localStorage.setItem(KEY,JSON.stringify(state));
+ const norm=s=>s.toLocaleUpperCase("es").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^A-Z0-9]/g,"");
+ function render(){
+   const day=dayIndex(),used=state.guesses.length,available=Math.max(0,day+2-used);
+   const jokerUsed=Math.max(0,used-day),jokerLeft=Math.max(0,2-jokerUsed);
+   $("dayTitle").textContent="Día "+day+" · "+prettyDate(day);
+   $("status").textContent=available+" intento"+(available===1?"":"s")+" disponible"+(available===1?"":"s");
+   $("count").textContent=state.found.length+" / 8";
+   document.querySelectorAll(".clue-letter").forEach(el=>el.classList.toggle("found",state.found.includes(el.dataset.letter)));
+   $("bar").style.width=(state.found.length/8*100)+"%";
+   $("code").innerHTML="";
+   [...SECRET].forEach(c=>{const el=document.createElement("div");el.className="cell"+(state.found.includes(c)?" found":"");el.textContent=state.found.includes(c)?c:"?";$("code").appendChild(el)});
+   $("days").innerHTML="";
+   for(let i=1;i<=11;i++){const d=document.createElement("div");d.className="daydot"+(i===day?" active":i<day?" past":"");d.textContent=i;$("days").appendChild(d)}
+   $("history").innerHTML="";
+   state.guesses.forEach(g=>{const t=document.createElement("span");t.className="tag"+(g.ok?" good":"");t.textContent=g.value+(g.ok?" · encontrada":" · no era");$("history").appendChild(t)});
+   $("jokerHearts").textContent=(jokerLeft>0?"♥ ".repeat(jokerLeft).trim():"♡ ♡");
+   const blocked=available===0||state.won;
+   $("guess").disabled=blocked;$("submit").disabled=blocked;
+   if(!state.won&&blocked){$("instruction").textContent="Por hoy ya usaste tu oportunidad y tus comodines disponibles. Mañana tendrás una nueva. Tu avance se queda guardado. ♡";$("feedback").textContent="La curiosidad tendrá que esperar un poquito…";$("feedback").className="feedback"}
+   $("game").style.display=state.won?"none":"block";
+   $("win").classList.toggle("show",state.won);
+ }
+ function submit(){
+   if(state.won||state.guesses.length>=dayIndex()+2)return;
+   const raw=$("guess").value.trim();if(!raw){$("feedback").textContent="Primero escribe tu apuesta. ¡Puede ser cualquier cosa!";return}
+   const g=norm(raw);if(!g){$("feedback").textContent="Prueba con una letra, un número o una palabra.";return}
+   if(state.guesses.some(x=>norm(x.value)===g)){$("feedback").textContent="Esa apuesta ya la habías hecho. ¡Intenta otra!";return}
+   let newly=[];
+   if(g.length===1&&SECRET.includes(g))newly=[g];
+   else if(g.length>1&&SECRET.includes(g))newly=[...g].filter(c=>SECRET.includes(c));
+   const exact=(g===SECRET);
+   if(exact){state.won=true;state.found=[...SECRET];state.guesses.push({value:raw,ok:true});$("feedback").textContent="¡Adivinaste el regalo completo!";$("feedback").className="feedback good"}
+   else if(newly.length){
+     newly.forEach(c=>{if(!state.found.includes(c))state.found.push(c)});
+     state.guesses.push({value:raw,ok:true});
+     $("feedback").textContent="¡Sí! Encontraste "+(newly.length===1?"una letra: ":"estas letras: ")+newly.join(" · ")+".";
+     $("feedback").className="feedback good";
+     if(state.found.length===8){state.won=true}
+   }else{
+     state.guesses.push({value:raw,ok:false});
+     $("feedback").textContent="Jajajaja, buena teoría, pero esa no era. Mañana tienes otra oportunidad; y todavía puedes gastar tus comodines. ♥";
+     $("feedback").className="feedback bad";
+   }
+   $("guess").value="";save();render();
+ }
+ $("submit").addEventListener("click",submit);
+ $("guess").addEventListener("keydown",e=>{if(e.key==="Enter")submit()});
+ $("reset").addEventListener("click",()=>{if(confirm("¿Quieres borrar el avance y empezar desde el principio?")){state={guesses:[],found:[],won:false};save();$("instruction").textContent="Escribe lo que se te ocurra: una letra, un número, una palabra, un objeto o hasta tu teoría completa. ¡Aquí vale arriesgarse!";$("feedback").textContent="También puedes intentar adivinarlo todo de una vez. 👀";$("feedback").className="feedback";render()}});
+ render();
+})();
+</script>
+</body>
+</html>
